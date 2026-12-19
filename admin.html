@@ -527,6 +527,71 @@ html.dark #home{--seam:#101012}
   body.admin-mode > #contact, body.admin-mode > footer, body.admin-mode > #notif-btn,
   body.admin-mode > a[aria-label^="راسلنا"], body.admin-mode > #notif-toasts,
   body.admin-mode > #end-alert {display:none!important}
+  /* ===== شاشة تسجيل دخول المسؤول (كاملة) ===== */
+  .login-stage:not(.hidden){position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden;
+    background:radial-gradient(1200px 700px at 85% -10%,rgba(56,189,248,.28),transparent 60%),radial-gradient(900px 600px at 0% 110%,rgba(14,165,233,.22),transparent 55%),linear-gradient(160deg,#050B18 0%,#0B1630 55%,#101827 100%)}
+  .ls-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(148,197,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(148,197,255,.06) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(circle at 50% 45%,#000 20%,transparent 72%);mask-image:radial-gradient(circle at 50% 45%,#000 20%,transparent 72%)}
+  .ls-orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:lsFloat 14s ease-in-out infinite}
+  .ls-o1{width:340px;height:340px;background:#0EA5E9;top:-90px;left:-70px}
+  .ls-o2{width:300px;height:300px;background:#6366F1;bottom:-100px;right:-60px;animation-delay:-6s;opacity:.35}
+  @keyframes lsFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-26px)}}
+  .ls-card{position:relative;width:100%;max-width:420px;padding:44px 32px 28px;text-align:center;color:#E2E8F0;border-radius:28px;
+    background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 40px 90px -30px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.18);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);animation:lsIn .7s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes lsIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+  .ls-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(125,211,252,.85),transparent 35%,transparent 65%,rgba(99,102,241,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+  .ls-logo{position:relative;width:84px;height:84px;margin:-86px auto 20px;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff;
+    background:linear-gradient(145deg,#38BDF8,#0284C7);box-shadow:0 18px 40px -10px rgba(14,165,233,.75),inset 0 2px 0 rgba(255,255,255,.4)}
+  .ls-logo::after{content:"";position:absolute;inset:-9px;border-radius:32px;border:1.5px dashed rgba(125,211,252,.45);animation:lsSpin 24s linear infinite}
+  @keyframes lsSpin{to{transform:rotate(360deg)}}
+  .ls-eyebrow{font-size:.8rem;font-weight:800;letter-spacing:.18em;color:#7DD3FC;margin-bottom:6px}
+  .ls-card h2{font-size:1.65rem;font-weight:900;color:#fff;margin-bottom:10px}
+  .ls-msg{font-size:.9rem;line-height:1.8;color:#B6C4DA;margin-bottom:26px}
+  .ls-btn{width:100%;padding:15px 20px;border-radius:16px;font-weight:800;font-size:1rem;color:#04121F;cursor:pointer;border:0;
+    background:linear-gradient(135deg,#7DD3FC,#0EA5E9);box-shadow:0 14px 30px -12px rgba(14,165,233,.9);transition:transform .2s,box-shadow .2s,filter .2s}
+  .ls-btn:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 20px 36px -12px rgba(14,165,233,1)}
+  .ls-btn:active{transform:translateY(0)}
+  .ls-btn i{margin-left:8px}
+  .ls-foot{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:.74rem;color:#8EA0BA;display:flex;align-items:center;justify-content:center;gap:8px}
+  .ls-foot i{color:#34D399}
+  .ls-back{display:inline-block;margin-top:12px;font-size:.8rem;font-weight:700;color:#7DD3FC;text-decoration:none}
+  .ls-back:hover{text-decoration:underline}
+
+  /* ===== نافذة تسجيل الدخول / إنشاء حساب ===== */
+  .auth-backdrop{background:radial-gradient(700px 400px at 80% 0%,rgba(14,165,233,.28),transparent 60%),rgba(5,11,24,.82)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .auth-card{position:relative;width:100%;max-width:430px;max-height:92vh;overflow-y:auto;border-radius:28px;background:#fff;color:#0F172A;box-shadow:0 40px 90px -25px rgba(0,0,0,.7);animation:lsIn .45s cubic-bezier(.2,.8,.2,1) both}
+  .auth-hero{position:relative;padding:30px 28px 56px;display:flex;align-items:center;gap:16px;color:#fff;overflow:hidden;
+    background:radial-gradient(260px 160px at 10% 0%,rgba(125,211,252,.55),transparent 70%),linear-gradient(135deg,#0B1630,#0C4A6E 70%,#0EA5E9)}
+  .auth-hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:30px;background:#fff;border-radius:30px 30px 0 0}
+  .auth-logo{flex:none;width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:24px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .auth-eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.16em;color:#BAE6FD;margin-bottom:3px}
+  .auth-hero h3{font-size:1.45rem;font-weight:900;line-height:1.2}
+  .auth-x{position:absolute;top:16px;left:16px;z-index:2;width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);cursor:pointer;transition:background .2s}
+  .auth-x:hover{background:rgba(255,255,255,.3)}
+  .auth-body{padding:0 28px 28px;margin-top:-14px;position:relative;z-index:1}
+  .auth-sub{font-size:.86rem;color:#475569;margin-bottom:6px;font-weight:700}
+  .auth-desc{font-size:.78rem;line-height:1.8;color:#64748B;margin-bottom:18px}
+  .auth-input{box-sizing:border-box;width:100%;padding:14px 46px 14px 16px;border-radius:14px;background-color:#F1F5F9;border:1.5px solid transparent;outline:none;font-size:.95rem;color:#0F172A;background-repeat:no-repeat;background-position:right 15px center;background-size:20px;transition:border-color .2s,background-color .2s,box-shadow .2s}
+  .auth-input::placeholder{color:#94A3B8}
+  .auth-input:focus{background-color:#fff;border-color:#0EA5E9;box-shadow:0 0 0 4px rgba(14,165,233,.15)}
+  #auth-name{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2338A8E0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E")}
+  #auth-email{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2338A8E0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='3'/%3E%3Cpath d='m22 7-10 6L2 7'/%3E%3C/svg%3E")}
+  #auth-phone{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2338A8E0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='2' width='12' height='20' rx='3'/%3E%3Cpath d='M11 18h2'/%3E%3C/svg%3E")}
+  #auth-password{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2338A8E0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='3'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E")}
+  .auth-error{padding:10px 14px;border-radius:12px;background:#FFFBEB;border:1px solid #FDE68A}
+  .auth-submit{width:100%;padding:15px;border-radius:16px;border:0;color:#fff;font-weight:800;font-size:1rem;cursor:pointer;background:linear-gradient(135deg,#0EA5E9,#0369A1);box-shadow:0 14px 28px -12px rgba(3,105,161,.9);transition:transform .2s,filter .2s}
+  .auth-submit:hover{transform:translateY(-2px);filter:brightness(1.08)}
+  .auth-switch-wrap button{background:transparent;border:0;padding:6px}
+  .auth-switch-wrap{margin-top:18px;padding-top:16px;border-top:1px dashed #CBD5E1}
+  html.dark .auth-card{background:#0F172A;color:#E2E8F0;box-shadow:0 40px 90px -25px #000,0 0 0 1px rgba(255,255,255,.08)}
+  html.dark .auth-hero::after{background:#0F172A}
+  html.dark .auth-sub{color:#CBD5E1} html.dark .auth-desc{color:#94A3B8}
+  html.dark .auth-card input.auth-input{background-color:#1E293B;color:#F1F5F9}
+  html.dark .auth-card input.auth-input:focus{background-color:#0B1220;border-color:#38BDF8}
+  html.dark .auth-error{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.4)}
+  html.dark .auth-switch-wrap{border-color:#334155}
+  @media(max-width:480px){.ls-card{padding:42px 22px 24px}.auth-hero{padding:26px 22px 54px}.auth-body{padding:0 22px 24px}}
+
   .admin-shell{min-height:100vh;padding:28px 16px 56px;background:linear-gradient(135deg,#F8FAFC 0%,#E2E8F0 100%)}
   html.dark .admin-shell{background:radial-gradient(ellipse at top,#1A2230 0%,#0A0A0B 65%)}
   .admin-panel{max-width:1180px;margin:auto}
@@ -1383,23 +1448,27 @@ html:not(.dark) .aw-row{background:rgba(255,255,255,.75);border-color:rgba(14,16
     </div>
 
     <!-- ==================== نافذة تسجيل الدخول / إنشاء حساب ==================== -->
-    <div id="auth-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
-            <button type="button" id="auth-close" aria-label="إغلاق النافذة" class="absolute top-5 left-5 w-9 h-9 rounded-xl bg-slate-100 text-slate-600 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
-            <h3 id="auth-title" class="font-heading text-xl font-black text-navy-900 mb-1">إنشاء حساب جديد</h3>
-            <p class="text-sm text-slate-500 mb-4">يلزم وجود حساب لإرسال طلب خدمة أو تقييم.</p>
-            <p id="auth-description" class="text-xs text-slate-500 mb-4">أدخل بريدك الإلكتروني ورقم جوالك عند إنشاء الحساب. تسجيل الدخول يكون بالبريد الإلكتروني.</p>
-            <p id="auth-info" class="hidden mb-4 text-sm font-bold text-emerald-700"></p>
-            <form id="auth-form" class="space-y-4">
-                <input id="auth-name" type="text" autocomplete="name" maxlength="60" required placeholder="الاسم الكامل" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:border-skybrand-500">
-                <input id="auth-email" type="email" autocomplete="email" required placeholder="البريد الإلكتروني" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:border-skybrand-500">
-                <input id="auth-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="رقم الجوال مثال 05xxxxxxxx" maxlength="10" dir="rtl" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:border-skybrand-500">
-                <input id="auth-password" type="password" autocomplete="new-password" minlength="8" required placeholder="كلمة المرور (8 خانات على الأقل)" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:border-skybrand-500">
-                <button type="button" id="auth-forgot" class="hidden text-sm font-bold text-skybrand-500 cursor-pointer">نسيت كلمة المرور؟</button>
-                <p id="auth-error" class="hidden text-sm font-bold text-amber-700"></p>
-                <button type="submit" id="auth-submit" class="w-full py-3.5 rounded-2xl bg-skybrand-500 hover:bg-skybrand-600 text-white font-heading font-bold cursor-pointer">إنشاء الحساب</button>
-            </form>
-            <button type="button" id="auth-switch" class="w-full mt-4 text-sm font-bold text-skybrand-500 cursor-pointer">لديك حساب؟ سجّل الدخول</button>
+    <div id="auth-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 auth-backdrop">
+        <div class="auth-card">
+            <button type="button" id="auth-close" aria-label="إغلاق النافذة" class="auth-x"><i class="fa-solid fa-xmark"></i></button>
+            <div class="auth-hero">
+                <div class="auth-logo"><i class="fa-solid fa-crown"></i></div>
+                <div><p class="auth-eyebrow">منصة رأي</p><h3 id="auth-title" class="font-heading">إنشاء حساب جديد</h3></div>
+            </div>
+            <div class="auth-body">
+                <p id="auth-description" class="auth-desc">أدخل بريدك الإلكتروني ورقم جوالك عند إنشاء الحساب. تسجيل الدخول يكون بالبريد الإلكتروني.</p>
+                <p id="auth-info" class="hidden mb-4 text-sm font-bold text-emerald-700"></p>
+                <form id="auth-form" class="space-y-3">
+                    <input id="auth-name" type="text" autocomplete="name" maxlength="60" required placeholder="الاسم الكامل" class="auth-input">
+                    <input id="auth-email" type="email" autocomplete="email" required placeholder="البريد الإلكتروني" class="auth-input">
+                    <input id="auth-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="رقم الجوال مثال 05xxxxxxxx" maxlength="10" dir="rtl" class="auth-input">
+                    <input id="auth-password" type="password" autocomplete="new-password" minlength="8" required placeholder="كلمة المرور (8 خانات على الأقل)" class="auth-input">
+                    <button type="button" id="auth-forgot" class="hidden text-sm font-bold text-skybrand-500 cursor-pointer">نسيت كلمة المرور؟</button>
+                    <p id="auth-error" class="hidden text-sm font-bold text-amber-700 auth-error"></p>
+                    <button type="submit" id="auth-submit" class="auth-submit font-heading">إنشاء الحساب</button>
+                </form>
+                <div class="auth-switch-wrap" style="display:none" hidden><button type="button" id="auth-switch" class="w-full text-sm font-bold text-skybrand-500 cursor-pointer">لديك حساب؟ سجّل الدخول</button></div>
+            </div>
         </div>
     </div>
 
@@ -4117,7 +4186,7 @@ html:not(.dark) .aw-row{background:rgba(255,255,255,.75);border-color:rgba(14,16
 
 <div id="admin-shell" class="admin-shell">
  <div class="admin-panel">
-  <header class="admin-brand rounded-3xl p-6 sm:p-8 text-white mb-7">
+  <header id="admin-header" class="admin-brand rounded-3xl p-6 sm:p-8 text-white mb-7 hidden">
    <div class="flex flex-wrap items-center gap-4">
     <div class="w-14 h-14 rounded-2xl flex items-center justify-center border border-goldbrand-400/50 bg-goldbrand-500/15 text-goldbrand-300 text-2xl"><i class="fa-solid fa-crown"></i></div>
     <div class="flex-1"><p class="text-goldbrand-300 text-sm font-bold mb-1">منصة رأي</p><h1 class="font-heading text-2xl sm:text-3xl font-black">لوحة الإدارة</h1><p id="admin-welcome" class="text-slate-300 text-sm mt-2">إدارة العملاء والعقود والاشتراكات من مكان واحد</p></div>
@@ -4125,11 +4194,17 @@ html:not(.dark) .aw-row{background:rgba(255,255,255,.75);border-color:rgba(14,16
     <button id="admin-logout" class="px-4 py-2 rounded-xl border border-white/20 text-sm font-bold hover:bg-white/10"><i class="fa-solid fa-right-from-bracket ml-2"></i>تسجيل الخروج</button>
    </div>
   </header>
-  <div id="admin-access-state" class="hidden rounded-2xl border border-goldbrand-400/40 bg-white dark:bg-navy-800 p-6 text-center mb-6">
-   <div class="text-3xl text-goldbrand-500 mb-3"><i class="fa-solid fa-lock"></i></div>
-   <h2 class="font-heading text-xl font-black text-navy-900 mb-2">تسجيل دخول المسؤول</h2>
-   <p id="admin-access-message" class="text-sm text-slate-600 mb-4">يلزم تسجيل الدخول بحساب المسؤول للوصول إلى هذه الصفحة.</p>
-   <button id="admin-login" class="px-6 py-3 rounded-xl bg-goldbrand-500 text-navy-950 font-bold">تسجيل الدخول</button>
+  <div id="admin-access-state" class="hidden login-stage">
+   <div class="ls-orb ls-o1"></div><div class="ls-orb ls-o2"></div><div class="ls-grid"></div>
+   <div class="ls-card">
+    <div class="ls-logo"><i class="fa-solid fa-crown"></i></div>
+    <p class="ls-eyebrow">منصة رأي</p>
+    <h2 class="font-heading">تسجيل دخول المسؤول</h2>
+    <p id="admin-access-message" class="ls-msg">يلزم تسجيل الدخول بحساب المسؤول للوصول إلى هذه الصفحة.</p>
+    <button id="admin-login" type="button" class="ls-btn font-heading"><i class="fa-solid fa-right-to-bracket"></i>تسجيل الدخول</button>
+    <div class="ls-foot"><i class="fa-solid fa-shield-halved"></i><span>اتصال آمن · وصول مخصص للمسؤول فقط</span></div>
+    <a href="index.html" class="ls-back"><i class="fa-solid fa-arrow-right ml-1"></i>العودة إلى الموقع</a>
+   </div>
   </div>
   <div id="admin-dashboard" class="hidden">
    <div class="flex flex-wrap items-center justify-between gap-3 mb-5"><div><h2 class="font-heading text-xl font-black text-navy-900">مركز التحكم</h2><p class="text-sm text-slate-500 mt-1">اختر القسم الذي تريد إدارته</p></div><span class="px-3 py-2 rounded-full bg-goldbrand-500/15 text-goldbrand-600 text-xs font-bold"><i class="fa-solid fa-shield-halved ml-1"></i>وصول المسؤول</span></div>
@@ -4185,8 +4260,9 @@ html:not(.dark) .aw-row{background:rgba(255,255,255,.75);border-color:rgba(14,16
  const dashboard=document.getElementById('admin-dashboard');
  const msg=document.getElementById('admin-access-message');
  const email='raycn3ii@gmail.com';
- function showAccess(text){access.classList.remove('hidden');dashboard.classList.add('hidden');msg.textContent=text||'يلزم تسجيل الدخول بحساب المسؤول للوصول إلى هذه الصفحة.';}
- function showDashboard(user){if((user?.email||'').toLowerCase()!==email){showAccess(user?'هذا الحساب لا يملك صلاحية المسؤول. سجّل الدخول بحساب المسؤول.':undefined);return;}access.classList.add('hidden');dashboard.classList.remove('hidden');document.getElementById('admin-welcome').textContent='مرحباً بك — '+(user.user_metadata?.name||user.email);}
+ const header=document.getElementById('admin-header');
+ function showAccess(text){header.classList.add('hidden');access.classList.remove('hidden');dashboard.classList.add('hidden');msg.textContent=text||'يلزم تسجيل الدخول بحساب المسؤول للوصول إلى هذه الصفحة.';}
+ function showDashboard(user){if((user?.email||'').toLowerCase()!==email){showAccess(user?'هذا الحساب لا يملك صلاحية المسؤول. سجّل الدخول بحساب المسؤول.':undefined);return;}access.classList.add('hidden');header.classList.remove('hidden');dashboard.classList.remove('hidden');document.getElementById('admin-welcome').textContent='مرحباً بك — '+(user.user_metadata?.name||user.email);}
  document.getElementById('admin-login').addEventListener('click',()=>{if(typeof setAuthMode==='function')setAuthMode(false);if(typeof openAuthModal==='function')openAuthModal();else document.getElementById('auth-modal')?.classList.replace('hidden','flex');});
  (function(){
   const b=document.getElementById('admin-theme'); if(!b) return;
