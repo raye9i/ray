@@ -539,7 +539,7 @@ html.dark #home{--seam:#101012}
     background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);
     box-shadow:0 40px 90px -30px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.18);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);animation:lsIn .7s cubic-bezier(.2,.8,.2,1) both}
   @keyframes lsIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
-  .ls-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(125,211,252,.85),transparent 35%,transparent 65%,rgba(99,102,241,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+  .ls-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(125,211,252,.85),transparent 35%,transparent 65%,rgba(99,102,241,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none}
   .ls-logo{position:relative;width:84px;height:84px;margin:-86px auto 20px;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff;
     background:linear-gradient(145deg,#38BDF8,#0284C7);box-shadow:0 18px 40px -10px rgba(14,165,233,.75),inset 0 2px 0 rgba(255,255,255,.4)}
   .ls-logo::after{content:"";position:absolute;inset:-9px;border-radius:32px;border:1.5px dashed rgba(125,211,252,.45);animation:lsSpin 24s linear infinite}
