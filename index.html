@@ -1862,7 +1862,7 @@ html:not(.dark) .st-dot{border-color:#F6EBD3}
             <p id="auth-info" class="hidden mb-4 text-sm font-bold text-emerald-700"></p>
             <form id="auth-form" class="space-y-4">
                 <input id="auth-name" type="text" autocomplete="name" maxlength="60" required placeholder="الاسم الكامل" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:border-skybrand-500">
-                <div id="auth-username-wrap" class="hidden"><input id="auth-username" type="text" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="8" placeholder="اسم المستخدم (4 إلى 8 أحرف إنجليزية أو أرقام)" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:border-skybrand-500"><p id="auth-username-status" class="hidden text-xs font-bold mt-1.5" aria-live="polite"></p></div>
+                <div id="auth-username-wrap"><input id="auth-username" type="text" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="8" placeholder="اسم المستخدم (4 إلى 8 أحرف إنجليزية أو أرقام)" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:border-skybrand-500"><p id="auth-username-status" class="hidden text-xs font-bold mt-1.5" aria-live="polite"></p></div>
                 <input id="auth-email" type="email" autocomplete="email" required placeholder="البريد الإلكتروني" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:border-skybrand-500">
                 <input id="auth-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="رقم الجوال مثال 05xxxxxxxx" maxlength="10" dir="rtl" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:border-skybrand-500">
                 <p id="auth-phone-status" class="hidden text-xs font-bold -mt-2" aria-live="polite"></p>
@@ -2657,6 +2657,7 @@ html:not(.dark) .st-dot{border-color:#F6EBD3}
 
         function openAuthModal(next = null) {
             afterLogin = next;
+            setAuthMode(signupMode); // يضمن ظهور الخانات الصحيحة من أول فتح
             closeMobileDrawer();
             authModal.classList.replace('hidden', 'flex');
         }
